@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>亲戚称呼计算器</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div class="hero-visual" aria-hidden="true">
+          <div class="node node-top"></div>
+          <div class="node node-left"></div>
+          <div class="node node-right"></div>
+          <div class="node node-bottom"></div>
+          <div class="line line-a"></div>
+          <div class="line line-b"></div>
+          <div class="line line-c"></div>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow">亲戚关系网</p>
+          <h1>亲戚称呼计算器</h1>
+          <p>输入一串关系，比如“爸爸的妈妈”，马上得到应该怎么称呼。</p>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="亲戚称呼计算器">
+        <div class="panel input-panel">
+          <div class="context-row">
+            <label for="selfGender">本人</label>
+            <select id="selfGender">
+              <option value="male">男</option>
+              <option value="female">女</option>
+            </select>
+          </div>
+          <label for="relationInput">关系链</label>
+          <div class="input-row">
+            <input id="relationInput" type="text" autocomplete="off" value="爸爸的妈妈" placeholder="例如：妈妈的哥哥的女儿">
+            <button id="calcButton" type="button">计算</button>
+          </div>
+          <div class="quick-picks" aria-label="常用关系">
+            <button type="button" data-example="爸爸的妈妈">爸爸的妈妈</button>
+            <button type="button" data-example="妈妈的哥哥">妈妈的哥哥</button>
+            <button type="button" data-example="哥哥的女儿">哥哥的女儿</button>
+            <button type="button" data-example="老婆的爸爸">老婆的爸爸</button>
+            <button type="button" data-example="女儿的爸爸">女儿的爸爸</button>
+          </div>
+        </div>
+
+        <div class="result-grid">
+          <article class="panel result-panel" aria-live="polite">
+            <p class="panel-title">称呼结果</p>
+            <div id="answer" class="answer">奶奶</div>
+            <p id="explain" class="explain">爸爸的妈妈，也就是父亲的母亲。</p>
+          </article>
+
+          <article class="panel path-panel">
+            <p class="panel-title">识别到的关系</p>
+            <div id="path" class="path-list"></div>
+          </article>
+        </div>
+
+        <section class="panel builder">
+          <div class="builder-head">
+            <p class="panel-title">五代内下拉选择</p>
+            <button id="clearButton" type="button" title="清空">清空</button>
+          </div>
+          <div id="relationSlots" class="relation-slots" aria-label="五代内关系选择"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
